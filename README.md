@@ -1,6 +1,6 @@
 # Agnes Portfolio
 
-A high-performance, maintainable portfolio website built for Agnes. 
+A high-performance, maintainable portfolio website built for Agnes Augusthy. 
 
 ## 🏗️ Architecture Overview
 

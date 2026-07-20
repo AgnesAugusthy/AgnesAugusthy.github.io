@@ -1,17 +1,142 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
 
+const articles = await getCollection('articles');
+const portfolio = await getCollection('portfolio');
+
+// Sort by date descending
+const sortedArticles = articles.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Agnes Augusthy - Data Scientist">
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center justify-between gap-12">
+    <div class="flex-1 space-y-8 text-center md:text-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 text-sm font-medium text-neutral-600 border border-neutral-200">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        Available for new opportunities
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold text-neutral-900 leading-tight">
+        Data Scientist &<br/>
+        <span class="text-neutral-400">Tech Enthusiast</span>
+      </h1>
+      <p class="text-lg text-neutral-600 max-w-xl mx-auto md:mx-0 leading-relaxed">
+        I specialize in turning complex datasets into actionable insights. Exploring machine learning, data engineering, and modern analytics.
+      </p>
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-4">
+        <a href="/portfolio" class="px-8 py-4 bg-black text-white rounded-full font-medium hover:bg-neutral-800 transition-all hover:shadow-lg hover:-translate-y-1">
+          View My Work
+        </a>
+        <a href="mailto:hello@agnesaugusthy.com" class="px-8 py-4 bg-white text-black border border-neutral-200 rounded-full font-medium hover:border-neutral-300 transition-all hover:shadow-sm">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+    <div class="w-full md:w-2/5 flex justify-center md:justify-end relative">
+      <!-- Decorative background blob -->
+      <div class="absolute inset-0 bg-accent/10 blur-3xl rounded-full scale-110 -z-10"></div>
+      <div class="w-64 h-64 md:w-80 md:h-80 bg-neutral-200 rounded-full border-8 border-white shadow-2xl overflow-hidden">
+        <!-- Placeholder for profile image -->
+        <div class="w-full h-full bg-gradient-to-tr from-neutral-300 to-neutral-100 flex items-center justify-center text-neutral-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section class="bg-white py-24 border-t border-neutral-100">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-end justify-between mb-12">
+        <div>
+          <h2 class="text-3xl font-bold mb-4">Featured Projects</h2>
+          <p class="text-neutral-500">Case studies and data solutions.</p>
+        </div>
+        <a href="/portfolio" class="hidden md:inline-flex items-center gap-2 text-accent font-medium hover:opacity-80 transition-opacity">
+          View all projects <span>&rarr;</span>
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {sortedPortfolio.map((project) => (
+          <a href={`/portfolio/${project.id}`} class="group flex flex-col gap-4">
+            <div class="aspect-video bg-neutral-100 rounded-2xl overflow-hidden border border-neutral-200">
+              {project.data.coverImage ? (
+                <img src={project.data.coverImage} alt={project.data.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              ) : (
+                <div class="w-full h-full bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center text-neutral-400 group-hover:scale-105 transition-transform duration-500">
+                  <span class="font-medium text-lg text-neutral-500">{project.data.title}</span>
+                </div>
+              )}
+            </div>
+            <div>
+              <h3 class="text-xl font-bold group-hover:text-accent transition-colors">{project.data.title}</h3>
+              <time class="text-sm text-neutral-500 mt-1 block">
+                {project.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+              </time>
+            </div>
+          </a>
+        ))}
+        {sortedPortfolio.length === 0 && (
+          <div class="col-span-full py-12 text-center bg-neutral-50 rounded-2xl border border-dashed border-neutral-200 text-neutral-500">
+            No projects found. Check back later!
+          </div>
+        )}
+      </div>
+      
+      <div class="mt-8 md:hidden">
+        <a href="/portfolio" class="inline-flex items-center justify-center w-full py-4 rounded-xl bg-neutral-50 border border-neutral-200 font-medium text-neutral-700 hover:bg-neutral-100">
+          View all projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Articles Section -->
+  <section class="max-w-5xl mx-auto px-6 py-24 border-t border-neutral-100">
+    <div class="flex items-end justify-between mb-12">
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Latest Writing</h2>
+        <p class="text-neutral-500">Thoughts on data, technology, and career.</p>
+      </div>
+      <a href="/articles" class="hidden md:inline-flex items-center gap-2 text-accent font-medium hover:opacity-80 transition-opacity">
+        Read all articles <span>&rarr;</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {sortedArticles.map((article) => (
+        <a href={`/articles/${article.id}`} class="group flex flex-col gap-4">
+          <div class="aspect-[4/3] bg-neutral-100 rounded-2xl overflow-hidden border border-neutral-200">
+            {article.data.coverImage ? (
+              <img src={article.data.coverImage} alt={article.data.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            ) : (
+              <div class="w-full h-full bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center text-neutral-400 p-6 text-center group-hover:scale-105 transition-transform duration-500">
+                <span class="font-heading font-semibold text-neutral-500 leading-tight">{article.data.title}</span>
+              </div>
+            )}
+          </div>
+          <div>
+            <h3 class="text-lg font-bold group-hover:text-accent transition-colors line-clamp-2">{article.data.title}</h3>
+            <time class="text-sm text-neutral-500 mt-2 block">
+              {article.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </time>
+          </div>
+        </a>
+      ))}
+      {sortedArticles.length === 0 && (
+        <div class="col-span-full py-12 text-center bg-neutral-50 rounded-2xl border border-dashed border-neutral-200 text-neutral-500">
+          No articles found. Check back later!
+        </div>
+      )}
+    </div>
+    
+    <div class="mt-8 md:hidden">
+      <a href="/articles" class="inline-flex items-center justify-center w-full py-4 rounded-xl bg-neutral-50 border border-neutral-200 font-medium text-neutral-700 hover:bg-neutral-100">
+        Read all articles
+      </a>
+    </div>
+  </section>
+</Layout>

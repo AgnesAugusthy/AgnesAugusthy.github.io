@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const portfolio = await getCollection('portfolio');
+  return portfolio.map(entry => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Layout title={`${entry.data.title} - Agnes Augusthy`}>
+  <article class="max-w-3xl mx-auto px-6 py-12">
+    <header class="mb-10 text-center">
+      <time class="text-sm font-semibold text-accent tracking-widest uppercase mb-4 block">
+        {entry.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+      </time>
+      <h1 class="text-4xl md:text-5xl font-bold text-neutral-900 leading-tight mb-8">
+        {entry.data.title}
+      </h1>
+      {entry.data.coverImage && (
+        <img src={entry.data.coverImage} alt={entry.data.title} class="w-full aspect-video object-cover rounded-2xl shadow-sm border border-neutral-200" />
+      )}
+    </header>
+
+    <div class="prose prose-lg prose-neutral mx-auto prose-a:text-accent hover:prose-a:text-accent/80 prose-img:rounded-xl">
+      <Content />
+    </div>
+  </article>
+</Layout>
