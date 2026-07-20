@@ -16,7 +16,7 @@
 2. **Automation Pipeline:** Setup GitHub Actions to enforce `output: 'static'` and auto-deploy to GH Pages.
 3. **Legacy Data Ingestion:** Migration of WordPress XML to `src/content/` (using Bun scripts).
 4. **Local Administrative Engineering:** Building the `portfolio-admin` (Next.js) repository.
-5. **Production Headless Dashboard:** Hooking the admin panel into the main repo via GitHub Apps/Webhooks to allow remote editing for AgnesAugusthy.github.io.
+5. **Production Headless Dashboard:** Hooking the admin panel into the main repo via GitHub Apps/Webhooks to allow remote editing for AgnesAugusthy.com.
 
 **Agent Rules:**
 * **Always plan before editing:** Draft an `implementation_plan.md` before applying changes.
