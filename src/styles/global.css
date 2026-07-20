@@ -4,8 +4,7 @@
   --color-accent: #f2643f;
   
   --font-sans: 'Overpass', sans-serif;
-  --font-heading: 'Overpass', sans-serif;
-  --font-caveat: 'Caveat', cursive;
+  --font-heading: 'Caveat', cursive;
 }
 
 @layer base {
