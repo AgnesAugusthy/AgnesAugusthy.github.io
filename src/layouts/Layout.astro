@@ -7,6 +7,13 @@ interface Props {
 }
 
 const { title, description = "Agnes Augusthy - Data Scientist & Tech Enthusiast" } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/articles', label: 'Articles' },
+  { href: '/about', label: 'About' }
+];
 ---
 
 <!doctype html>
@@ -40,16 +47,23 @@ const { title, description = "Agnes Augusthy - Data Scientist & Tech Enthusiast"
         </a>
         
         <nav class="hidden md:flex gap-8">
-          <a href="/" class="text-sm font-medium text-neutral-600 hover:text-accent transition-colors">Home</a>
-          <a href="/articles" class="text-sm font-medium text-neutral-600 hover:text-accent transition-colors">Articles</a>
-          <a href="/portfolio" class="text-sm font-medium text-neutral-600 hover:text-accent transition-colors">Portfolio</a>
+          {navLinks.map(link => (
+            <a href={link.href} class="text-sm font-medium text-neutral-600 hover:text-accent transition-colors">{link.label}</a>
+          ))}
         </nav>
         
-        <!-- Mobile menu button (Simplified for now) -->
-        <button class="md:hidden text-neutral-600 hover:text-accent">
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="md:hidden text-neutral-600 hover:text-accent focus:outline-none">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
       </div>
+      
+      <!-- Mobile Nav Dropdown -->
+      <nav id="mobile-menu" class="hidden md:hidden bg-white border-b border-neutral-200 flex-col py-4 px-6 gap-4 shadow-sm">
+        {navLinks.map(link => (
+          <a href={link.href} class="text-base font-medium text-neutral-600 hover:text-accent block">{link.label}</a>
+        ))}
+      </nav>
     </header>
 
     <!-- Main Content -->
@@ -73,5 +87,14 @@ const { title, description = "Agnes Augusthy - Data Scientist & Tech Enthusiast"
         </div>
       </div>
     </footer>
+
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        menu?.classList.toggle('hidden');
+        menu?.classList.toggle('flex');
+      });
+    </script>
   </body>
 </html>
