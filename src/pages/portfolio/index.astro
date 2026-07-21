@@ -13,13 +13,19 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
       <p class="text-lg text-neutral-600">Case studies and data science projects.</p>
     </header>
 
-    <div class="space-y-8">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-1 bg-white">
       {sortedPortfolio.map((project) => (
-        <a href={`/portfolio/${project.id}`} class="group block bg-white border border-neutral-200 rounded-2xl p-6 hover:shadow-md transition-all hover:border-accent/30">
-          <h2 class="text-2xl font-bold group-hover:text-accent transition-colors mb-2">{project.data.title}</h2>
-          <time class="text-sm font-medium text-neutral-500">
-            {project.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-          </time>
+        <a href={`/portfolio/${project.id}`} class="group relative aspect-square block overflow-hidden bg-neutral-50">
+          {project.data.coverImage ? (
+            <img src={project.data.coverImage} alt={project.data.title} class="w-full h-full object-cover" />
+          ) : (
+            <div class="w-full h-full flex items-center justify-center p-4 text-center text-neutral-400">
+              <span class="font-medium text-lg">{project.data.title}</span>
+            </div>
+          )}
+          <div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">
+            <h2 class="text-xl md:text-2xl font-bold text-accent">{project.data.title}</h2>
+          </div>
         </a>
       ))}
     </div>
