@@ -4,7 +4,7 @@
   --color-accent: #f2643f;
   
   --font-sans: 'Overpass', sans-serif;
-  --font-heading: 'Caveat', cursive;
+  --font-heading: 'Poppins', sans-serif;
 }
 
 @layer base {
