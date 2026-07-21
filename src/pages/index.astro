@@ -55,9 +55,9 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
         </a>
       </div>
       
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-1 bg-white">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
         {sortedPortfolio.map((project) => (
-          <a href={`/portfolio/${project.id}`} class="group relative aspect-square block overflow-hidden bg-neutral-50">
+          <a href={`/portfolio/${project.id}`} class="group relative aspect-square block overflow-hidden bg-neutral-50 rounded-2xl border border-transparent hover:border-neutral-200 hover:shadow-lg transition-all">
             {project.data.coverImage ? (
               <img src={project.data.coverImage} alt={project.data.title} class="w-full h-full object-cover" />
             ) : (
