@@ -40,7 +40,7 @@ const navLinks = [
   </head>
   <body class="min-h-screen flex flex-col bg-neutral-50">
     <!-- Header -->
-    <header class="fixed top-0 w-full z-50 glass border-b border-neutral-200/50 transition-all duration-300">
+    <header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-neutral-200/50 shadow-sm md:bg-transparent md:border-transparent md:shadow-none md:backdrop-blur-none">
       <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
         <a href="/" class="text-3xl font-heading font-bold tracking-tight text-neutral-900 group">
           Agnes<span class="text-accent group-hover:opacity-80 transition-opacity"> Augusthy</span>
@@ -94,6 +94,15 @@ const navLinks = [
       btn?.addEventListener('click', () => {
         menu?.classList.toggle('hidden');
         menu?.classList.toggle('flex');
+      });
+
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          header?.classList.remove('md:bg-transparent', 'md:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
+        } else {
+          header?.classList.add('md:bg-transparent', 'md:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
+        }
       });
     </script>
   </body>
