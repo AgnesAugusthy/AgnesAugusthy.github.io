@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import PortfolioCard from '../../components/PortfolioCard.astro';
 
 const portfolio = await getCollection('portfolio');
 const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -15,18 +16,7 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
 
     <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
       {sortedPortfolio.map((project) => (
-        <a href={`/portfolio/${project.id}`} class="group relative aspect-square block overflow-hidden bg-neutral-50 dark:bg-neutral-900 rounded-2xl border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:shadow-lg transition-all">
-          {project.data.coverImage ? (
-            <img src={project.data.coverImage} alt={project.data.title} class="w-full h-full object-cover" />
-          ) : (
-            <div class="w-full h-full flex items-center justify-center p-4 text-center text-neutral-400">
-              <span class="font-medium text-lg">{project.data.title}</span>
-            </div>
-          )}
-          <div class="absolute inset-0 bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">
-            <h2 class="text-xl md:text-2xl font-bold text-accent">{project.data.title}</h2>
-          </div>
-        </a>
+        <PortfolioCard project={project} />
       ))}
     </div>
   </div>

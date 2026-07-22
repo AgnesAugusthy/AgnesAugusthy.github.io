@@ -4,6 +4,16 @@ import { getCollection } from 'astro:content';
 
 const articles = await getCollection('articles');
 const sortedArticles = articles.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+function stripMarkdown(text: string | undefined) {
+  if (!text) return '';
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/[#*`_~>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 ---
 
 <Layout title="Articles - Agnes Augusthy">
@@ -18,8 +28,8 @@ const sortedArticles = articles.sort((a, b) => b.data.date.valueOf() - a.data.da
         <a href={`/articles/${article.id}`} class="group block break-inside-avoid">
           <div class="bg-white dark:bg-neutral-950 rounded-2xl overflow-hidden hover:shadow-lg transition-all border border-neutral-100 dark:border-neutral-800">
             {article.data.coverImage && (
-              <div class="w-full bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800">
-                <img src={article.data.coverImage} alt={article.data.title} class="w-full h-auto object-cover" />
+              <div class="w-full bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800 overflow-hidden">
+                <img src={article.data.coverImage} alt={article.data.title} class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
             )}
             <div class="p-8">
@@ -28,7 +38,7 @@ const sortedArticles = articles.sort((a, b) => b.data.date.valueOf() - a.data.da
                 on {article.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
               </time>
               <p class="text-neutral-600 dark:text-neutral-400 line-clamp-4 leading-relaxed text-sm">
-                {article.body.substring(0, 200)}...
+                {stripMarkdown(article.body).substring(0, 200)}...
               </p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 ---
-title: "Website QA Assistant: Turning Articles into Interactive Q&amp;A with LLMs"
+title: "Website QA Assistant: Turning Articles into Interactive Q&A with LLMs"
 date: 2025-04-25
 coverImage: "/images/portfolio/website-qa-assistant-using-langchain/cover.png"
 ---

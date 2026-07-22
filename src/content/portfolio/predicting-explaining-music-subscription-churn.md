@@ -1,5 +1,5 @@
 ---
-title: "Predicting &amp; Explaining Music Subscription Churn"
+title: "Predicting & Explaining Music Subscription Churn"
 date: 2025-08-29
 coverImage: "/images/portfolio/predicting-explaining-music-subscription-churn/cover.png"
 ---

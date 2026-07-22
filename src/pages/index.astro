@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import Button from '../components/Button.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
 
 const articles = await getCollection('articles');
 const portfolio = await getCollection('portfolio');
@@ -51,26 +52,16 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
           <h2 class="text-3xl font-bold mb-4">Featured Projects</h2>
           <p class="text-neutral-500 dark:text-neutral-400">Case studies and data solutions.</p>
         </div>
-        <Button href="/portfolio" class="hidden md:inline-flex">
-          <span class="pt-[3px]">View all projects</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-        </Button>
+        <div class="hidden md:block">
+          <Button href="/portfolio">
+            <span class="pt-[3px]">View all projects</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </Button>
+        </div>
       </div>
       
       <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
         {sortedPortfolio.map((project) => (
-          <a href={`/portfolio/${project.id}`} class="group relative aspect-square block overflow-hidden bg-neutral-50 dark:bg-neutral-900 rounded-2xl border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:shadow-lg transition-all">
-            {project.data.coverImage ? (
-              <img src={project.data.coverImage} alt={project.data.title} class="w-full h-full object-cover" />
-            ) : (
-              <div class="w-full h-full flex items-center justify-center p-4 text-center text-neutral-400">
-                <span class="font-medium text-lg">{project.data.title}</span>
-              </div>
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-              <h3 class="text-xl font-bold text-white mb-2">{project.data.title}</h3>
-              <p class="text-sm text-neutral-300 line-clamp-2">{project.data.description}</p>
-            </div>
-          </a>
+          <PortfolioCard project={project} />
         ))}
         {sortedPortfolio.length === 0 && (
           <div class="col-span-full py-12 text-center bg-neutral-50 dark:bg-neutral-900 rounded-2xl border border-dashed border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
@@ -94,9 +85,11 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
         <h2 class="text-3xl font-bold mb-4 text-neutral-900 dark:text-white">Latest Writing</h2>
         <p class="text-neutral-500 dark:text-neutral-400">Thoughts on data, technology, and career.</p>
       </div>
-      <Button href="/articles" class="hidden md:inline-flex">
-        <span class="pt-[3px]">Read all articles</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-      </Button>
+      <div class="hidden md:block">
+        <Button href="/articles">
+          <span class="pt-[3px]">Read all articles</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </Button>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
