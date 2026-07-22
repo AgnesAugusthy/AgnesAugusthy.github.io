@@ -14,8 +14,8 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
 
 <Layout title="Agnes Augusthy - Data Scientist">
   <!-- Hero Section -->
-  <section class="max-w-6xl mx-auto px-6 py-20 md:py-32 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-    <div class="flex-1 space-y-8 text-center md:text-left">
+  <section class="max-w-6xl mx-auto px-6 py-20 md:py-32 flex flex-col-reverse md:flex-row items-center justify-between gap-12 overflow-hidden">
+    <div class="flex-1 space-y-8 text-center md:text-left animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out">
       <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 dark:text-white leading-tight">
         Data Scientist &<br/>
         <span class="text-neutral-400">Tech Enthusiast</span>
@@ -34,7 +34,7 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
         </Button>
       </div>
     </div>
-    <div class="w-full md:w-2/5 flex justify-center md:justify-end relative">
+    <div class="w-full md:w-2/5 flex justify-center md:justify-end relative animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out" style="transition-delay: 200ms">
       <!-- Decorative background blob -->
       <div class="absolute inset-0 bg-accent/10 blur-3xl rounded-full scale-110 -z-10"></div>
       <div class="w-64 h-64 md:w-80 md:h-80 bg-neutral-200 rounded-full border-8 border-white shadow-2xl overflow-hidden">
@@ -45,9 +45,9 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
   </section>
 
   <!-- Featured Projects Section -->
-  <section class="bg-white dark:bg-neutral-950 py-24 border-t border-neutral-100 dark:border-neutral-900">
+  <section class="bg-white dark:bg-neutral-950 py-24 border-t border-neutral-100 dark:border-neutral-900 overflow-hidden">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="flex items-end justify-between mb-12">
+      <div class="flex items-end justify-between mb-12 animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out">
         <div>
           <h2 class="text-3xl font-bold mb-4">Featured Projects</h2>
           <p class="text-neutral-500 dark:text-neutral-400">Case studies and data solutions.</p>
@@ -60,8 +60,10 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
       </div>
       
       <div class="grid grid-cols-2 md:grid-cols-3 gap-1">
-        {sortedPortfolio.map((project) => (
-          <PortfolioCard project={project} />
+        {sortedPortfolio.map((project, index) => (
+          <div class="animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out" style={`transition-delay: ${index * 100}ms`}>
+            <PortfolioCard project={project} />
+          </div>
         ))}
         {sortedPortfolio.length === 0 && (
           <div class="col-span-full py-12 text-center bg-neutral-50 dark:bg-neutral-900 rounded-2xl border border-dashed border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
@@ -70,7 +72,7 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
         )}
       </div>
       
-      <div class="mt-8 md:hidden">
+      <div class="mt-8 md:hidden animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out">
         <Button href="/portfolio" class="w-full">
           <span class="pt-[3px]">View all projects</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </Button>
@@ -79,8 +81,8 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
   </section>
 
   <!-- Latest Articles Section -->
-  <section class="max-w-6xl mx-auto px-6 py-24 border-t border-neutral-100 dark:border-neutral-900">
-    <div class="flex items-end justify-between mb-12">
+  <section class="max-w-6xl mx-auto px-6 py-24 border-t border-neutral-100 dark:border-neutral-900 overflow-hidden">
+    <div class="flex items-end justify-between mb-12 animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out">
       <div>
         <h2 class="text-3xl font-bold mb-4 text-neutral-900 dark:text-white">Latest Writing</h2>
         <p class="text-neutral-500 dark:text-neutral-400">Thoughts on data, technology, and career.</p>
@@ -93,8 +95,9 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {sortedArticles.map((article) => (
-        <a href={`/articles/${article.id}`} class="group flex flex-col gap-4">
+      {sortedArticles.map((article, index) => (
+        <div class="animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out" style={`transition-delay: ${index * 150}ms`}>
+          <a href={`/articles/${article.id}`} class="group flex flex-col gap-4 h-full">
           <div class="aspect-[4/3] bg-neutral-100 dark:bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800">
             {article.data.coverImage ? (
               <img src={article.data.coverImage} alt={article.data.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -111,6 +114,7 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
             </time>
           </div>
         </a>
+      </div>
       ))}
       {sortedArticles.length === 0 && (
         <div class="col-span-full py-12 text-center bg-neutral-50 dark:bg-neutral-900 rounded-2xl border border-dashed border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
@@ -119,10 +123,26 @@ const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.
       )}
     </div>
     
-    <div class="mt-8 md:hidden">
+    <div class="mt-8 md:hidden animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out">
       <Button href="/articles" class="w-full">
         <span class="pt-[3px]">Read all articles</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </Button>
     </div>
   </section>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('opacity-0', 'translate-y-6');
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
 </Layout>

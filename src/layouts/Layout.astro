@@ -55,6 +55,12 @@ const navLinks = [
       window.localStorage.setItem('theme', theme);
     </script>
     
+    <noscript>
+      <style>
+        .animate-on-scroll { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+    
     <title>{title}</title>
   </head>
   <body class="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 selection:bg-accent selection:text-white antialiased transition-colors duration-300 font-sans">
