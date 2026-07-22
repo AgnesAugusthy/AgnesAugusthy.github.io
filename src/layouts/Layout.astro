@@ -1,12 +1,16 @@
 ---
 import '../styles/global.css';
+import { ClientRouter, fade } from 'astro:transitions';
+
+
 
 interface Props {
   title: string;
   description?: string;
+  animate?: 'fade' | 'slide';
 }
 
-const { title, description = "Agnes Augusthy - Data Scientist & Tech Enthusiast" } = Astro.props;
+const { title, description = "Agnes Augusthy - Data Scientist & Tech Enthusiast", animate = 'fade' } = Astro.props;
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -38,21 +42,25 @@ const navLinks = [
     <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
     
     <script is:inline>
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
+      function applyTheme() {
+        const theme = (() => {
+          if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+            return localStorage.getItem('theme');
+          }
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+          }
+          return 'light';
+        })();
+        if (theme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
         }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
-      })();
-      if (theme === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
+        window.localStorage.setItem('theme', theme);
       }
-      window.localStorage.setItem('theme', theme);
+      applyTheme();
+      document.addEventListener('astro:after-swap', applyTheme);
     </script>
     
     <noscript>
@@ -61,6 +69,7 @@ const navLinks = [
       </style>
     </noscript>
     
+    <ClientRouter />
     <title>{title}</title>
   </head>
   <body class="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 selection:bg-accent selection:text-white antialiased transition-colors duration-300 font-sans">
@@ -99,7 +108,7 @@ const navLinks = [
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow pt-28 pb-20">
+    <main class="flex-grow pt-28 pb-20" transition:name={animate === 'slide' ? 'main-slide' : 'main-fade'}>
       <slot />
     </main>
 
@@ -121,82 +130,88 @@ const navLinks = [
     </footer>
 
     <script>
-      const btn = document.getElementById('mobile-menu-btn');
-      const menu = document.getElementById('mobile-menu');
-      btn?.addEventListener('click', () => {
-        menu?.classList.toggle('hidden');
-        menu?.classList.toggle('flex');
-      });
-
-      const header = document.getElementById('main-header');
+      // Global scroll listener runs once
       window.addEventListener('scroll', () => {
+        const header = document.getElementById('main-header');
         if (window.scrollY > 20) {
           header?.classList.remove('md:bg-transparent', 'md:dark:bg-transparent', 'md:border-transparent', 'md:dark:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
         } else {
           header?.classList.add('md:bg-transparent', 'md:dark:bg-transparent', 'md:border-transparent', 'md:dark:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
         }
       });
-      
-      const themeToggles = document.querySelectorAll<HTMLElement>('.theme-toggle');
-      const themeToggleDarkIcons = document.querySelectorAll('.theme-toggle-dark-icon');
-      const themeToggleLightIcons = document.querySelectorAll('.theme-toggle-light-icon');
-      
-      const updateThemeTitle = (theme: string) => {
+
+      // Run on initial load and after every page transition
+      document.addEventListener('astro:page-load', () => {
+        // Mobile menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn?.addEventListener('click', () => {
+          menu?.classList.toggle('hidden');
+          menu?.classList.toggle('flex');
+        });
+        
+        // Theme toggles
+        const themeToggles = document.querySelectorAll<HTMLElement>('.theme-toggle');
+        const themeToggleDarkIcons = document.querySelectorAll('.theme-toggle-dark-icon');
+        const themeToggleLightIcons = document.querySelectorAll('.theme-toggle-light-icon');
+        
+        const updateThemeTitle = (theme: string) => {
+          themeToggles.forEach(toggle => {
+            toggle.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+          });
+        };
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          themeToggleLightIcons.forEach(el => el.classList.remove('hidden'));
+          updateThemeTitle('dark');
+        } else {
+          themeToggleDarkIcons.forEach(el => el.classList.remove('hidden'));
+          updateThemeTitle('light');
+        }
+
         themeToggles.forEach(toggle => {
-          toggle.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
-        });
-      };
+          toggle.addEventListener('click', function() {
+            themeToggleDarkIcons.forEach(el => el.classList.toggle('hidden'));
+            themeToggleLightIcons.forEach(el => el.classList.toggle('hidden'));
 
-      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        themeToggleLightIcons.forEach(el => el.classList.remove('hidden'));
-        updateThemeTitle('dark');
-      } else {
-        themeToggleDarkIcons.forEach(el => el.classList.remove('hidden'));
-        updateThemeTitle('light');
-      }
-
-      themeToggles.forEach(toggle => {
-        toggle.addEventListener('click', function() {
-          themeToggleDarkIcons.forEach(el => el.classList.toggle('hidden'));
-          themeToggleLightIcons.forEach(el => el.classList.toggle('hidden'));
-
-          if (localStorage.getItem('theme')) {
-            if (localStorage.getItem('theme') === 'light') {
-              document.documentElement.classList.add('dark');
-              localStorage.setItem('theme', 'dark');
-              updateThemeTitle('dark');
+            if (localStorage.getItem('theme')) {
+              if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeTitle('dark');
+              } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeTitle('light');
+              }
             } else {
-              document.documentElement.classList.remove('dark');
-              localStorage.setItem('theme', 'light');
-              updateThemeTitle('light');
+              if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeTitle('light');
+              } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeTitle('dark');
+              }
             }
-          } else {
-            if (document.documentElement.classList.contains('dark')) {
-              document.documentElement.classList.remove('dark');
-              localStorage.setItem('theme', 'light');
-              updateThemeTitle('light');
-            } else {
-              document.documentElement.classList.add('dark');
-              localStorage.setItem('theme', 'dark');
-              updateThemeTitle('dark');
-            }
-          }
+          });
         });
-      });
-    </script>
-    <script>
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('opacity-0', 'translate-y-6');
-            entry.target.classList.add('opacity-100', 'translate-y-0');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -10% 0px' });
 
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        observer.observe(el);
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('opacity-0', 'translate-y-6');
+              entry.target.classList.add('opacity-100', 'translate-y-0');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          observer.observe(el);
+        });
       });
     </script>
   </body>

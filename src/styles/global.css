@@ -24,3 +24,34 @@
     @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm dark:bg-neutral-950/80 dark:border-neutral-800/50;
   }
 }
+
+/* View Transition Styles */
+::view-transition-old(main-fade) {
+  animation: 300ms ease-out both customFadeOut;
+}
+::view-transition-new(main-fade) {
+  animation: 300ms ease-out both customFadeIn;
+}
+::view-transition-old(main-slide) {
+  animation: 300ms ease-out both customFadeOut;
+}
+::view-transition-new(main-slide) {
+  animation: 400ms ease-out both slideInFromBottom;
+}
+
+@keyframes customFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes customFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInFromBottom {
+  from { transform: translateY(150px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideOutToBottom {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(150px); opacity: 0; }
+}

@@ -7,7 +7,7 @@ const portfolio = await getCollection('portfolio');
 const sortedPortfolio = portfolio.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<Layout title="Portfolio - Agnes Augusthy">
+<Layout title="Portfolio - Agnes Augusthy" animate="slide">
   <div class="max-w-6xl mx-auto px-6 py-12">
     <header class="mb-12 animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 ease-out">
       <h1 class="text-4xl md:text-5xl font-bold mb-4 text-neutral-900 dark:text-white">Portfolio</h1>
