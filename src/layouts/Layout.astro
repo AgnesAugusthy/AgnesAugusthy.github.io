@@ -22,6 +22,7 @@ const navLinks = [
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -36,32 +37,57 @@ const navLinks = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
     
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      })();
+      if (theme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      window.localStorage.setItem('theme', theme);
+    </script>
+    
     <title>{title}</title>
   </head>
-  <body class="min-h-screen flex flex-col bg-neutral-50">
+  <body class="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 selection:bg-accent selection:text-white antialiased transition-colors duration-300 font-sans">
     <!-- Header -->
-    <header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-neutral-200/50 shadow-sm md:bg-transparent md:border-transparent md:shadow-none md:backdrop-blur-none">
+    <header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md border-b border-neutral-200/50 dark:border-neutral-800/50 shadow-sm md:bg-transparent md:dark:bg-transparent md:border-transparent md:dark:border-transparent md:shadow-none md:backdrop-blur-none">
       <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="/" class="text-3xl font-heading font-bold tracking-tight text-neutral-900 group">
+        <a href="/" class="text-3xl font-heading font-bold tracking-tight text-neutral-900 dark:text-white group">
           Agnes<span class="text-accent group-hover:opacity-80 transition-opacity"> Augusthy</span>
         </a>
         
-        <nav class="hidden md:flex gap-8">
+        <nav class="hidden md:flex gap-8 items-center">
           {navLinks.map(link => (
-            <a href={link.href} class="text-sm font-medium text-neutral-600 hover:text-accent transition-colors">{link.label}</a>
+            <a href={link.href} class="text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-accent transition-colors">{link.label}</a>
           ))}
         </nav>
         
-        <!-- Mobile menu button -->
-        <button id="mobile-menu-btn" class="md:hidden text-neutral-600 hover:text-accent focus:outline-none">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        </button>
+        <div class="flex items-center gap-2 md:gap-4">
+          <button class="theme-toggle p-2 text-neutral-600 hover:text-accent dark:text-neutral-400 dark:hover:text-accent transition-colors" aria-label="Toggle Dark Mode">
+            <svg class="theme-toggle-dark-icon hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg class="theme-toggle-light-icon hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+          </button>
+          
+          <!-- Mobile menu button -->
+          <button id="mobile-menu-btn" class="md:hidden text-neutral-600 dark:text-neutral-400 hover:text-accent focus:outline-none">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
       </div>
       
       <!-- Mobile Nav Dropdown -->
-      <nav id="mobile-menu" class="hidden md:hidden bg-white border-b border-neutral-200 flex-col py-4 px-6 gap-4 shadow-sm">
+      <nav id="mobile-menu" class="hidden md:hidden bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 flex-col py-4 px-6 gap-4 shadow-sm">
         {navLinks.map(link => (
-          <a href={link.href} class="text-base font-medium text-neutral-600 hover:text-accent block">{link.label}</a>
+          <a href={link.href} class="text-base font-medium text-neutral-600 dark:text-neutral-300 hover:text-accent block">{link.label}</a>
         ))}
       </nav>
     </header>
@@ -72,7 +98,7 @@ const navLinks = [
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-neutral-200 bg-white py-12 mt-auto">
+    <footer class="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 py-12 mt-auto">
       <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
         <p class="text-sm text-neutral-500">© 2022 - {new Date().getFullYear()} Agnes Augusthy. All rights reserved.</p>
         <div class="flex gap-6">
@@ -99,10 +125,45 @@ const navLinks = [
       const header = document.getElementById('main-header');
       window.addEventListener('scroll', () => {
         if (window.scrollY > 20) {
-          header?.classList.remove('md:bg-transparent', 'md:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
+          header?.classList.remove('md:bg-transparent', 'md:dark:bg-transparent', 'md:border-transparent', 'md:dark:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
         } else {
-          header?.classList.add('md:bg-transparent', 'md:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
+          header?.classList.add('md:bg-transparent', 'md:dark:bg-transparent', 'md:border-transparent', 'md:dark:border-transparent', 'md:shadow-none', 'md:backdrop-blur-none');
         }
+      });
+      
+      const themeToggles = document.querySelectorAll('.theme-toggle');
+      const themeToggleDarkIcons = document.querySelectorAll('.theme-toggle-dark-icon');
+      const themeToggleLightIcons = document.querySelectorAll('.theme-toggle-light-icon');
+
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        themeToggleLightIcons.forEach(el => el.classList.remove('hidden'));
+      } else {
+        themeToggleDarkIcons.forEach(el => el.classList.remove('hidden'));
+      }
+
+      themeToggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          themeToggleDarkIcons.forEach(el => el.classList.toggle('hidden'));
+          themeToggleLightIcons.forEach(el => el.classList.toggle('hidden'));
+
+          if (localStorage.getItem('theme')) {
+            if (localStorage.getItem('theme') === 'light') {
+              document.documentElement.classList.add('dark');
+              localStorage.setItem('theme', 'dark');
+            } else {
+              document.documentElement.classList.remove('dark');
+              localStorage.setItem('theme', 'light');
+            }
+          } else {
+            if (document.documentElement.classList.contains('dark')) {
+              document.documentElement.classList.remove('dark');
+              localStorage.setItem('theme', 'light');
+            } else {
+              document.documentElement.classList.add('dark');
+              localStorage.setItem('theme', 'dark');
+            }
+          }
+        });
       });
     </script>
   </body>

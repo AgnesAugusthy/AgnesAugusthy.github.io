@@ -20,15 +20,15 @@ const { Content } = await render(entry);
       <time class="text-sm font-semibold text-accent tracking-widest uppercase mb-4 block">
         {entry.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
       </time>
-      <h1 class="text-4xl md:text-5xl font-bold text-neutral-900 leading-tight mb-8">
+      <h1 class="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white leading-tight mb-8">
         {entry.data.title}
       </h1>
       {entry.data.coverImage && (
-        <img src={entry.data.coverImage} alt={entry.data.title} class="w-full aspect-video object-cover rounded-2xl shadow-sm border border-neutral-200" />
+        <img src={entry.data.coverImage} alt={entry.data.title} class="w-full aspect-video object-cover rounded-2xl shadow-sm border border-neutral-200 dark:border-neutral-800" />
       )}
     </header>
 
-    <div class="prose prose-lg prose-neutral mx-auto prose-a:text-accent hover:prose-a:text-accent/80 prose-img:rounded-xl">
+    <div class="prose prose-lg prose-neutral dark:prose-invert mx-auto prose-a:text-accent hover:prose-a:text-accent/80 prose-img:rounded-xl">
       <Content />
     </div>
   </article>
